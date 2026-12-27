@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dendi Redo — Portofolio & CV Online</title>
+  <meta name="description" content="Portofolio pribadi dan CV online Dendi Redo — Mahasiswa Teknologi Pangan UNTIRTA yang berfokus pada administrasi digital, otomasi Google Workspace, sistem absensi QR Code, dan pengolahan data." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Konfigurasi palet warna kustom (Navy / Slate Blue elegan) & tipografi Inter
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f5fa',
+              100: '#dce7f3',
+              200: '#bfd2e8',
+              300: '#92b3d7',
+              400: '#5e8cc0',
+              500: '#396aa5',
+              600: '#275187',
+              700: '#1d3e6a',
+              800: '#162f52',
+              900: '#0f223d',
+              950: '#0a1628',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(15, 34, 61, 0.08)',
+            card: '0 4px 20px -4px rgba(15, 34, 61, 0.06)',
+            elevated: '0 20px 40px -15px rgba(15, 34, 61, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Pengaturan dasar agar font halus & tidak ada horizontal scroll */
+    html, body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Efek pola titik halus (dot grid) pada latar belakang hero */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(22, 47, 82, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Animasi fade-in lembut saat elemen masuk ke viewport */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transisi jeda bertahap (stagger) untuk kartu */
+    .delay-100 { transition-delay: 80ms; }
+    .delay-200 { transition-delay: 160ms; }
+    .delay-300 { transition-delay: 240ms; }
+
+    /* Animasi garis pemindai pada kartu simulasi QR Code */
+    @keyframes scanLine {
+      0%, 100% { transform: translateY(0%); opacity: 0.25; }
+      50% { transform: translateY(580%); opacity: 0.95; }
+    }
+    .qr-scan-line {
+      animation: scanLine 2.8s ease-in-out infinite;
+    }
+
+    /* Animasi highlight baris baru di simulasi log Google Sheets */
+    @keyframes rowFlash {
+      0% { background-color: rgba(16, 185, 129, 0.22); }
+      100% { background-color: rgba(248, 250, 252, 0); }
+    }
+    .row-flash {
+      animation: rowFlash 1.4s ease-out;
+    }
+
+    /* Status aktif menu navigasi */
+    .nav-link.active {
+      color: #0f223d;
+      font-weight: 600;
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #162f52;
+      border-radius: 9999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Hormati preferensi pengurangan gerak (accessibility) */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .qr-scan-line {
+        animation: none;
+      }
+    }
+
+    /* Pengaturan khusus Cetak / Save PDF menjadi format CV ATS bersih 1 halaman */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-navy-800 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- WRAPPER UTAMA WEBSITE (disembunyikan otomatis saat cetak PDF / Print) -->
+  <!-- ===================================================================== -->
+  <div id="web-portfolio" class="no-print min-h-screen flex flex-col">
+
+    <!-- 1. NAVBAR (Sticky di atas) -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-[72px]">
+          
+          <!-- Logo / Nama -->
+          <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+            <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-navy-900 text-white font-bold text-sm tracking-tight shadow-sm group-hover:bg-navy-700 transition-colors">
+              DR
+            </span>
+            <div class="flex flex-col leading-tight">
+              <span class="text-base sm:text-[17px] font-bold tracking-tight text-navy-900">Dendi Redo</span>
+              <span class="hidden sm:block text-[11px] font-medium text-slate-500">Digital Admin & Otomasi</span>
+            </div>
+          </a>
+
+          <!-- Menu Navigasi Desktop -->
+          <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-7">
+            <a href="#tentang" class="nav-link text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Tentang</a>
+            <a href="#pengalaman" class="nav-link text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Pengalaman</a>
+            <a href="#keahlian" class="nav-link text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Keahlian</a>
+            <a href="#layanan" class="nav-link text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Layanan</a>
+            <a href="#kontak" class="nav-link text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors">Kontak</a>
+          </nav>
+
+          <!-- Tombol Aksi Kanan (Desktop) -->
+          <div class="hidden md:flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="openCvModal()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-navy-800 bg-navy-50 hover:bg-navy-100 border border-navy-200/70 transition-all active:scale-[0.98]"
+            >
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download CV</span>
+            </button>
+          </div>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy-500"
+          >
+            <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
+        <div class="px-4 py-4 space-y-1.5">
+          <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition-colors">Tentang</a>
+          <a href="#pengalaman" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition-colors">Pengalaman</a>
+          <a href="#keahlian" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition-colors">Keahlian</a>
+          <a href="#layanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition-colors">Layanan</a>
+          <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900 transition-colors">Kontak</a>
+          <div class="pt-2 mt-2 border-t border-slate-100 flex flex-col gap-2">
+            <button
+              type="button"
+              onclick="openCvModal(); closeMobileMenu();"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 bg-navy-50 hover:bg-navy-100 border border-navy-200/80 transition-colors"
+            >
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Download CV (PDF)</span>
+            </button>
+            <a
+              href="https://wa.me/6285183217510"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 transition-colors"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Hubungi via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="beranda" class="relative overflow-hidden bg-white border-b border-slate-200/80">
+        <!-- Latar dekoratif halus -->
+        <div class="absolute inset-0 bg-dot-pattern opacity-60 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-navy-100/60 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-slate-200/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            <!-- Kolom Kiri: Perkenalan & CTA -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Status Badge -->
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-50 border border-navy-200/70 text-navy-800 text-xs sm:text-sm font-medium shadow-sm">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span>Tersedia untuk proyek freelance &amp; kolaborasi</span>
+              </div>
+
+              <!-- Judul & Subjudul -->
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+                <!-- Bingkai Foto Profil -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+                  <img
+                    src="WhatsApp Image 2026-12-27 at 20.10.45.jpeg"
+                    alt="Foto Profil Dendi Redo"
+                    onerror="this.onerror=null;this.src='https://placehold.co/320x320/0f223d/ffffff?text=DR';"
+                    class="w-full h-full rounded-2xl object-cover object-top border-2 border-white shadow-card ring-2 ring-navy-100"
+                  />
+                  <span
+                    title="Aktif"
+                    class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white shadow-sm"
+                  ></span>
+                </div>
+
+                <div class="space-y-2">
+                  <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-navy-950 leading-[1.1]">
+                    Dendi Redo
+                  </h1>
+                  <p class="text-base sm:text-lg lg:text-xl font-semibold text-navy-700 leading-snug">
+                    Mahasiswa Teknologi Pangan <span class="text-slate-300 mx-1">|</span> Administrasi Digital, Otomasi Google Workspace &amp; Olah Data
+                  </p>
+                </div>
+              </div>
+
+              <!-- Deskripsi Singkat -->
+              <p class="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-2xl">
+                Membantu merapikan data, mengotomatisasi sistem registrasi/absensi berbasis QR Code, dan mengelola administrasi proyek secara cepat, rapi, dan real-time.
+              </p>
+
+              <!-- Tombol CTA Utama & Kedua -->
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <a
+                  href="https://wa.me/6285183217510?text=Halo%20Dendi%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm sm:text-[15px] shadow-card hover:shadow-elevated transition-all duration-200 active:scale-[0.98]"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Hubungi via WhatsApp</span>
+                </a>
+                <a
+                  href="#pengalaman"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-navy-900 font-semibold text-sm sm:text-[15px] border border-slate-300 shadow-sm transition-all duration-200 active:scale-[0.98]"
+                >
+                  <span>Lihat Pengalaman</span>
+                  <i data-lucide="arrow-down-right" class="w-4 h-4 text-slate-500"></i>
+                </a>
+                <button
+                  type="button"
+                  onclick="openCvModal()"
+                  class="inline-flex md:hidden lg:inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-navy-700 hover:text-navy-900 hover:bg-navy-50 font-semibold text-sm transition-colors"
+                >
+                  <i data-lucide="file-down" class="w-4 h-4"></i>
+                  <span>Download CV (PDF)</span>
+                </button>
+              </div>
+
+              <!-- Info Lokasi & Email Cepat -->
+              <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-slate-500 border-t border-slate-100">
+                <div class="inline-flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-navy-600"></i>
+                  <span>Serang, Banten</span>
+                </div>
+                <a href="mailto:dendiredo23@gmail.com" class="inline-flex items-center gap-2 hover:text-navy-900 transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4 text-navy-600"></i>
+                  <span>dendiredo23@gmail.com</span>
+                </a>
+                <div class="inline-flex items-center gap-2">
+                  <i data-lucide="graduation-cap" class="w-4 h-4 text-navy-600"></i>
+                  <span>UNTIRTA (2025 – Sekarang)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Simulasi Interaktif Sistem Absensi QR Code & Sheets -->
+            <div class="lg:col-span-5">
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-soft relative">
+                <!-- Header Mockup -->
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-navy-900 text-white flex items-center justify-center">
+                      <i data-lucide="qr-code" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-navy-700">Preview Proyek Utama</p>
+                      <p class="text-sm font-semibold text-slate-900">Sistem Absensi QR Otomatis</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Live Sync
+                  </span>
+                </div>
+
+                <!-- Isi Kartu: Mini QR SVG + Rekap Real-time -->
+                <div class="py-5 flex items-center gap-4">
+                  <!-- Vector SVG QR Code Stylized (Tanpa Gambar Eksternal) -->
+                  <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-white rounded-xl border border-slate-200 p-2 shadow-sm overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-navy-900" fill="currentColor" aria-label="Ilustrasi QR Code">
+                      <!-- Finder Top-Left -->
+                      <rect x="6" y="6" width="26" height="26" rx="3" />
+                      <rect x="11" y="11" width="16" height="16" rx="1.5" fill="white" />
+                      <rect x="15" y="15" width="8" height="8" rx="1" />
+                      <!-- Finder Top-Right -->
+                      <rect x="68" y="6" width="26" height="26" rx="3" />
+                      <rect x="73" y="11" width="16" height="16" rx="1.5" fill="white" />
+                      <rect x="77" y="15" width="8" height="8" rx="1" />
+                      <!-- Finder Bottom-Left -->
+                      <rect x="6" y="68" width="26" height="26" rx="3" />
+                      <rect x="11" y="73" width="16" height="16" rx="1.5" fill="white" />
+                      <rect x="15" y="77" width="8" height="8" rx="1" />
+                      <!-- Modul Data Dekoratif -->
+                      <rect x="38" y="10" width="6" height="6" rx="1" />
+                      <rect x="48" y="10" width="6" height="6" rx="1" />
+                      <rect x="58" y="16" width="6" height="6" rx="1" />
+                      <rect x="38" y="22" width="12" height="6" rx="1" />
+                      <rect x="10" y="38" width="6" height="6" rx="1" />
+                      <rect x="22" y="38" width="12" height="6" rx="1" />
+                      <rect x="40" y="36" width="8" height="8" rx="1" />
+                      <rect x="54" y="38" width="12" height="6" rx="1" />
+                      <rect x="72" y="38" width="6" height="12" rx="1" />
+                      <rect x="84" y="42" width="10" height="6" rx="1" />
+                      <rect x="10" y="52" width="12" height="6" rx="1" />
+                      <rect x="28" y="50" width="6" height="12" rx="1" />
+                      <rect x="42" y="52" width="14" height="6" rx="1" />
+                      <rect x="62" y="52" width="6" height="6" rx="1" />
+                      <rect x="84" y="54" width="10" height="6" rx="1" />
+                      <rect x="38" y="68" width="10" height="6" rx="1" />
+                      <rect x="54" y="66" width="6" height="12" rx="1" />
+                      <rect x="68" y="68" width="12" height="6" rx="1" />
+                      <rect x="86" y="68" width="8" height="14" rx="1" />
+                      <rect x="42" y="80" width="12" height="12" rx="1" />
+                      <rect x="60" y="84" width="10" height="8" rx="1" />
+                      <rect x="76" y="86" width="18" height="6" rx="1" />
+                    </svg>
+                    <!-- Garis animasi scan -->
+                    <div class="qr-scan-line absolute left-1 right-1 top-2 h-0.5 bg-emerald-500 shadow-[0_0_8px_#10b981] rounded-full"></div>
+                  </div>
+
+                  <!-- Ringkasan Status -->
+                  <div class="flex-1 min-w-0 space-y-2.5">
+                    <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-2.5">
+                      <p class="text-[11px] font-medium text-slate-500">Total Peserta Hadir</p>
+                      <div class="flex items-baseline gap-2">
+                        <span id="qr-count" class="text-2xl font-extrabold text-navy-900 tabular-nums">124</span>
+                        <span class="text-[11px] font-semibold text-emerald-600">+Real-time</span>
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-snug">
+                      Terintegrasi: <span class="font-semibold text-slate-700">Apps Script</span> · <span class="font-semibold text-slate-700">Sheets</span> · <span class="font-semibold text-slate-700">Netlify</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Mini Tabel Log Google Sheets -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden mb-4">
+                  <div class="px-3 py-2 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-[11px] font-semibold text-slate-600">
+                    <span>Log Rekap Google Sheets</span>
+                    <span class="text-slate-400">Simulasi</span>
+                  </div>
+                  <div id="qr-log-body" class="divide-y divide-slate-100 text-xs">
+                    <div class="px-3 py-2 flex items-center justify-between gap-2">
+                      <span class="font-medium text-slate-800 truncate">Peserta #124 — Registrasi OK</span>
+                      <span class="text-[11px] text-slate-400 tabular-nums shrink-0">Hadir</span>
+                    </div>
+                    <div class="px-3 py-2 flex items-center justify-between gap-2">
+                      <span class="font-medium text-slate-700 truncate">Peserta #123 — Registrasi OK</span>
+                      <span class="text-[11px] text-slate-400 tabular-nums shrink-0">Hadir</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tombol Uji Coba Interaktif -->
+                <button
+                  type="button"
+                  id="simulate-qr-btn"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-navy-50 text-navy-900 text-xs sm:text-sm font-semibold border border-navy-200 shadow-sm transition-all active:scale-[0.98]"
+                >
+                  <i data-lucide="scan-line" class="w-4 h-4 text-navy-700"></i>
+                  <span>Simulasikan Check-In QR</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TENTANG SAYA (Ringkasan & Pendidikan) -->
+      <section id="tentang" class="py-16 sm:py-20 lg:py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            
+            <!-- Judul & Ringkasan -->
+            <div class="lg:col-span-7 reveal space-y-5">
+              <div class="space-y-2">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-navy-600">Tentang Saya</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy-950">
+                  Terstruktur, teliti, dan berorientasi efisiensi kerja
+                </h2>
+              </div>
+
+              <p class="text-base text-slate-600 leading-relaxed">
+                Mahasiswa aktif Teknologi Pangan Universitas Sultan Ageng Tirtayasa (UNTIRTA) yang berfokus pada administrasi digital, otomasi Google Workspace, dan pengolahan data. Berpengalaman membangun sistem registrasi dan absensi berbasis QR Code untuk acara kampus serta terbiasa mengelola koordinasi proyek, dokumentasi, dan perapihan data secara terstruktur.
+              </p>
+
+              <!-- 3 Poin Nilai Utama -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+                <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
+                  <div class="w-9 h-9 rounded-lg bg-navy-50 text-navy-800 flex items-center justify-center mb-3">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-sm font-bold text-navy-950">Otomasi Cepat</p>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Alur registrasi &amp; rekap otomatis tanpa input manual berulang.</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
+                  <div class="w-9 h-9 rounded-lg bg-navy-50 text-navy-800 flex items-center justify-center mb-3">
+                    <i data-lucide="table-2" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-sm font-bold text-navy-950">Data Rapi</p>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pembersihan, format dokumen, dan pelaporan siap pakai.</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm">
+                  <div class="w-9 h-9 rounded-lg bg-navy-50 text-navy-800 flex items-center justify-center mb-3">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-sm font-bold text-navy-950">Real-Time</p>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">Komunikasi responsif serta pemantauan progres langsung.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Pendidikan & Info Singkat -->
+            <div class="lg:col-span-5 reveal delay-100 space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+                <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100">
+                  <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-navy-600">Pendidikan</p>
+                    <h3 class="text-base font-bold text-navy-950">Latar Belakang Akademik</h3>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-3 flex-wrap">
+                    <p class="text-base font-bold text-slate-900">Universitas Sultan Ageng Tirtayasa (UNTIRTA)</p>
+                  </div>
+                  <p class="text-sm font-medium text-navy-700">S1 Teknologi Pangan, Fakultas Pertanian</p>
+                  <div class="pt-2 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                      2025 – Sekarang
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                      Serang, Banten
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kartu Ringkas Fokus Kerja -->
+              <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-card relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="relative flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-navy-100"></i>
+                  </div>
+                  <div class="space-y-1.5">
+                    <h4 class="text-sm font-bold tracking-tight">Siap Membantu Tim &amp; Acara</h4>
+                    <p class="text-xs sm:text-sm text-navy-100 leading-relaxed">
+                      Terbuka untuk magang, administrasi proyek kampus/UMKM, serta pembuatan sistem registrasi &amp; absensi digital.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PENGALAMAN ORGANISASI & PROYEK (Timeline & Filter Interaktif) -->
+      <section id="pengalaman" class="py-16 sm:py-20 lg:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Header Section & Filter -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+            <div class="space-y-2 max-w-2xl">
+              <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-navy-600">Rekam Jejak</p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy-950">
+                Pengalaman Organisasi &amp; Proyek
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600">
+                Pengalaman mengelola acara kampus, sistem otomasi digital, komunikasi publik, dan koordinasi logistik tim.
+              </p>
+            </div>
+
+            <!-- Filter Tab Interaktif -->
+            <div class="inline-flex p-1 bg-slate-100 border border-slate-200/80 rounded-xl self-start md:self-auto" role="tablist" aria-label="Filter pengalaman">
+              <button type="button" data-filter="all" class="exp-filter px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-navy-900 shadow-sm transition-all">
+                Semua (4)
+              </button>
+              <button type="button" data-filter="proyek" class="exp-filter px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-navy-900 transition-all">
+                Proyek &amp; Acara
+              </button>
+              <button type="button" data-filter="organisasi" class="exp-filter px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-navy-900 transition-all">
+                Organisasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline List -->
+          <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[9px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200">
+
+            <!-- Item 1: Highlight Utama -->
+            <article data-category="proyek" class="exp-item relative reveal">
+              <!-- Titik Timeline -->
+              <span class="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-navy-900 text-white ring-4 ring-white shadow-sm">
+                <i data-lucide="qr-code" class="w-2.5 h-2.5 sm:w-4 sm:h-4"></i>
+              </span>
+
+              <div class="bg-slate-50/70 hover:bg-white rounded-2xl border border-navy-200/80 hover:border-navy-300 p-5 sm:p-7 shadow-sm hover:shadow-card transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-3">
+                  <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-navy-900 text-white text-[11px] font-semibold mb-2">
+                      <i data-lucide="star" class="w-3 h-3"></i>
+                      Proyek Unggulan
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-navy-950">Koordinator Acara</h3>
+                    <p class="text-sm sm:text-[15px] font-semibold text-navy-700">Hari Pangan Sedunia / FOOTECORPTION 5.0</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 self-start tabular-nums">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-navy-600"></i>
+                    2026
+                  </span>
+                </div>
+
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-4">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-navy-600 mt-1 shrink-0"></i>
+                    <span>Mengoordinasikan alur dan pelaksanaan rangkaian acara serta bazar di lingkungan kampus.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-navy-600 mt-1 shrink-0"></i>
+                    <span>Merancang dan mengimplementasikan sistem absensi dan registrasi QR Code otomatis berbasis Google Apps Script, Google Sheets, dan Netlify untuk rekap data peserta secara real-time.</span>
+                  </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200/70">
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy-800">Google Apps Script</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy-800">Google Sheets</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy-800">QR Code System</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-navy-800">Netlify</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-category="proyek" class="exp-item relative reveal delay-100">
+              <span class="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-700 border-2 border-navy-300 ring-4 ring-white shadow-sm">
+                <i data-lucide="megaphone" class="w-2.5 h-2.5 sm:w-4 sm:h-4"></i>
+              </span>
+
+              <div class="bg-white rounded-2xl border border-slate-200 hover:border-navy-200 p-5 sm:p-6 shadow-sm hover:shadow-card transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-3">
+                  <div>
+                    <h3 class="text-lg font-bold text-navy-950">Anggota Humas (Public Relations)</h3>
+                    <p class="text-sm sm:text-[15px] font-semibold text-navy-700">Dies Natalis HIMAGIPAN</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 self-start tabular-nums">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-navy-600"></i>
+                    2026
+                  </span>
+                </div>
+
+                <ul class="space-y-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-navy-600 mt-1 shrink-0"></i>
+                    <span>Mengelola komunikasi, informasi acara, dan koordinasi publikasi dengan pihak eksternal maupun internal.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-category="proyek" class="exp-item relative reveal delay-200">
+              <span class="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-700 border-2 border-navy-300 ring-4 ring-white shadow-sm">
+                <i data-lucide="package" class="w-2.5 h-2.5 sm:w-4 sm:h-4"></i>
+              </span>
+
+              <div class="bg-white rounded-2xl border border-slate-200 hover:border-navy-200 p-5 sm:p-6 shadow-sm hover:shadow-card transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-3">
+                  <div>
+                    <h3 class="text-lg font-bold text-navy-950">Koordinator Logistik</h3>
+                    <p class="text-sm sm:text-[15px] font-semibold text-navy-700">HIMAGIPAN Sapa Panti</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 self-start tabular-nums">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-navy-600"></i>
+                    2026
+                  </span>
+                </div>
+
+                <ul class="space-y-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-navy-600 mt-1 shrink-0"></i>
+                    <span>Mengatur perencanaan, pendataan kebutuhan, serta distribusi logistik untuk kegiatan sosial.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Item 4 -->
+            <article data-category="organisasi" class="exp-item relative reveal delay-300">
+              <span class="absolute -left-6 sm:-left-10 top-6 flex h-5 w-5 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-700 border-2 border-navy-300 ring-4 ring-white shadow-sm">
+                <i data-lucide="users" class="w-2.5 h-2.5 sm:w-4 sm:h-4"></i>
+              </span>
+
+              <div class="bg-white rounded-2xl border border-slate-200 hover:border-navy-200 p-5 sm:p-6 shadow-sm hover:shadow-card transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 mb-3">
+                  <div>
+                    <h3 class="text-lg font-bold text-navy-950">Anggota Aktif</h3>
+                    <p class="text-sm sm:text-[15px] font-semibold text-navy-700">HIMAGIPAN UNTIRTA</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 self-start tabular-nums">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-navy-600"></i>
+                    2026
+                  </span>
+                </div>
+
+                <ul class="space-y-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-navy-600 mt-1 shrink-0"></i>
+                    <span>Terlibat aktif dalam kegiatan kemahasiswaan, manajemen proyek, dan kerja tim lintas divisi.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. KEAHLIAN (Grid & Badges) -->
+      <section id="keahlian" class="py-16 sm:py-20 lg:py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-12 reveal space-y-2">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-navy-600">Kompetensi</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy-950">
+              Keahlian Teknis &amp; Profesional
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600">
+              Kombinasi alat otomasi cloud, pengolahan data, serta kemampuan koordinasi untuk mendukung produktivitas kerja.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Kategori 1: Otomasi & Web -->
+            <div class="reveal bg-white rounded-2xl border border-slate-200 p-6 shadow-card hover:border-navy-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="workflow" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-navy-950">Otomasi &amp; Web</h3>
+                  <p class="text-xs text-slate-500">Alur kerja digital real-time</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-50 text-navy-900 border border-navy-100 text-xs sm:text-sm font-medium">
+                  <i data-lucide="code-2" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Google Apps Script
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-50 text-navy-900 border border-navy-100 text-xs sm:text-sm font-medium">
+                  <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Google Forms
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-50 text-navy-900 border border-navy-100 text-xs sm:text-sm font-medium">
+                  <i data-lucide="sheet" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Google Sheets
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-50 text-navy-900 border border-navy-100 text-xs sm:text-sm font-medium">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Netlify (web statis)
+                </span>
+              </div>
+            </div>
+
+            <!-- Kategori 2: Administrasi & Data -->
+            <div class="reveal delay-100 bg-white rounded-2xl border border-slate-200 p-6 shadow-card hover:border-navy-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-navy-800 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-navy-950">Administrasi &amp; Data</h3>
+                  <p class="text-xs text-slate-500">Dokumentasi &amp; olah data</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200/80 text-xs sm:text-sm font-medium">
+                  <i data-lucide="table" class="w-3.5 h-3.5 text-navy-700"></i>
+                  Microsoft Excel
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200/80 text-xs sm:text-sm font-medium">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-navy-700"></i>
+                  Microsoft Word
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200/80 text-xs sm:text-sm font-medium">
+                  <i data-lucide="line-chart" class="w-3.5 h-3.5 text-navy-700"></i>
+                  RStudio (analisis data dasar)
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-200/80 text-xs sm:text-sm font-medium">
+                  <i data-lucide="database" class="w-3.5 h-3.5 text-navy-700"></i>
+                  Data Entry
+                </span>
+              </div>
+            </div>
+
+            <!-- Kategori 3: Soft Skills -->
+            <div class="reveal delay-200 bg-white rounded-2xl border border-slate-200 p-6 shadow-card hover:border-navy-200 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-navy-700 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-navy-950">Soft Skills</h3>
+                  <p class="text-xs text-slate-500">Etos kerja &amp; kolaborasi</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium">
+                  <i data-lucide="timer" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Manajemen waktu
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium">
+                  <i data-lucide="git-merge" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Koordinasi proyek
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium">
+                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Komunikasi responsif
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium">
+                  <i data-lucide="search-check" class="w-3.5 h-3.5 text-navy-600"></i>
+                  Teliti
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LAYANAN FREELANCE -->
+      <section id="layanan" class="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-12 reveal space-y-2">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-navy-600">Layanan Freelance</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy-950">
+              Solusi Praktis untuk Data &amp; Acara Anda
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600">
+              Cocok untuk kebutuhan panitia acara, organisasi, UMKM, penelitian, maupun administrasi harian.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Layanan 1 -->
+            <div class="reveal group bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200 hover:border-navy-300 p-6 sm:p-7 shadow-sm hover:shadow-card transition-all duration-300 flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-navy-50 group-hover:bg-navy-900 text-navy-800 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-navy-950 mb-2">
+                Entri Data &amp; Perapihan Excel/Sheets
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Membantu merapikan data berantakan, input data akurat, pembuatan rumus dasar hingga tabel rekap yang mudah dibaca.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6 flex-1">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span>Pembersihan &amp; validasi duplikasi data</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span>Format tabel &amp; rekap otomatis</span>
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/6285183217510?text=Halo%20Dendi%2C%20saya%20tertarik%20dengan%20layanan%20Entri%20Data%20%26%20Perapihan%20Excel%2FSheets."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-300 hover:border-navy-900 text-sm font-semibold transition-all"
+              >
+                <span>Tanya via WhatsApp</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Layanan 2 (Featured) -->
+            <div class="reveal delay-100 group bg-navy-900 text-white rounded-2xl border border-navy-800 p-6 sm:p-7 shadow-elevated relative overflow-hidden flex flex-col">
+              <div class="absolute top-4 right-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 text-navy-50 text-[11px] font-semibold">
+                  Paling Diminati
+                </span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/15 text-white flex items-center justify-center mb-5">
+                <i data-lucide="qr-code" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2 pr-14 sm:pr-0">
+                Sistem Registrasi &amp; Absensi QR Code Otomatis
+              </h3>
+              <p class="text-sm text-navy-100 leading-relaxed mb-5">
+                Pembuatan alur daftar online, generate tiket QR Code otomatis, hingga halaman scan absensi terhubung ke Google Sheets.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-navy-100 mb-6 flex-1">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Google Forms + Apps Script + Sheets</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Rekap kehadiran langsung (real-time)</span>
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/6285183217510?text=Halo%20Dendi%2C%20saya%20ingin%20konsultasi%20pembuatan%20Sistem%20Registrasi%20%26%20Absensi%20QR%20Code%20Otomatis."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white hover:bg-navy-50 text-navy-950 text-sm font-semibold shadow-sm transition-all"
+              >
+                <span>Konsultasi Gratis</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Layanan 3 -->
+            <div class="reveal delay-200 group bg-slate-50/70 hover:bg-white rounded-2xl border border-slate-200 hover:border-navy-300 p-6 sm:p-7 shadow-sm hover:shadow-card transition-all duration-300 flex flex-col">
+              <div class="w-12 h-12 rounded-2xl bg-navy-50 group-hover:bg-navy-900 text-navy-800 group-hover:text-white flex items-center justify-center transition-colors mb-5">
+                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-navy-950 mb-2">
+                Format Dokumen Word &amp; Olah Data Dasar
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Penataan layout dokumen laporan, proposal, atau makalah agar rapi &amp; profesional, serta pengolahan data statistik dasar.
+              </p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6 flex-1">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span>Daftar isi, tabel &amp; penomoran otomatis</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span>Analisis data dasar dengan RStudio / Excel</span>
+                </li>
+              </ul>
+              <a
+                href="https://wa.me/6285183217510?text=Halo%20Dendi%2C%20saya%20tertarik%20dengan%20layanan%20Format%20Dokumen%20Word%20%26%20Olah%20Data%20Dasar."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-white hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-300 hover:border-navy-900 text-sm font-semibold transition-all"
+              >
+                <span>Tanya via WhatsApp</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. KONTAK SECTION -->
+      <section id="kontak" class="py-16 sm:py-20 lg:py-24 bg-navy-950 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-navy-800/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-navy-700/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            
+            <!-- Info Kontak Langsung -->
+            <div class="lg:col-span-6 reveal space-y-6">
+              <div class="space-y-3">
+                <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-navy-300">Kontak</p>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  Mari Diskusikan Kebutuhan Proyek Anda
+                </h2>
+                <p class="text-sm sm:text-base text-navy-200 leading-relaxed">
+                  Tersedia untuk kolaborasi, pertanyaan HRD, maupun proyek freelance. Jangan ragu menghubungi melalui WhatsApp atau Email di bawah ini.
+                </p>
+              </div>
+
+              <!-- Daftar Kontak dengan Tombol Salin -->
+              <div class="space-y-3 pt-2">
+                <!-- Lokasi -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-navy-200"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-medium text-navy-300">Lokasi</p>
+                    <p class="text-sm sm:text-base font-semibold text-white">Serang, Banten</p>
+                  </div>
+                </div>
+
+                <!-- WhatsApp / HP -->
+                <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                  <a href="https://wa.me/6285183217510" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 min-w-0 flex-1 group">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                      <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-navy-300">WhatsApp / HP</p>
+                      <p class="text-sm sm:text-base font-semibold text-white group-hover:underline truncate tabular-nums">085183217510</p>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyText('085183217510', 'Nomor WhatsApp berhasil disalin!')"
+                    aria-label="Salin nomor WhatsApp"
+                    class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-navy-100 transition-colors shrink-0"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- Email -->
+                <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                  <a href="mailto:dendiredo23@gmail.com" class="flex items-center gap-4 min-w-0 flex-1 group">
+                    <div class="w-11 h-11 rounded-xl bg-navy-500/30 text-navy-100 flex items-center justify-center shrink-0">
+                      <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-navy-300">Email</p>
+                      <p class="text-sm sm:text-base font-semibold text-white group-hover:underline truncate">dendiredo23@gmail.com</p>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyText('dendiredo23@gmail.com', 'Alamat email berhasil disalin!')"
+                    aria-label="Salin alamat email"
+                    class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-navy-100 transition-colors shrink-0"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tombol Download CV Cepat -->
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="openCvModal()"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition-colors"
+                >
+                  <i data-lucide="file-down" class="w-4 h-4"></i>
+                  <span>Simpan / Cetak CV (PDF)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Pesan Cepat ke WhatsApp (Static Friendly untuk Netlify) -->
+            <div class="lg:col-span-6 reveal delay-100">
+              <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-elevated">
+                <h3 class="text-lg sm:text-xl font-bold text-navy-950 mb-1">Kirim Pesan Cepat</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mb-6">
+                  Isi formulir singkat ini, dan pesan akan otomatis disiapkan ke WhatsApp.
+                </p>
+
+                <form id="wa-form" class="space-y-4">
+                  <div>
+                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Anda</label>
+                    <input
+                      id="sender-name"
+                      type="text"
+                      required
+                      placeholder="Contoh: Budi Santoso"
+                      class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:bg-white transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label for="sender-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Kebutuhan</label>
+                    <select
+                      id="sender-topic"
+                      class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:bg-white transition-all"
+                    >
+                      <option value="Sistem Registrasi & Absensi QR Code">Sistem Registrasi &amp; Absensi QR Code</option>
+                      <option value="Entri Data & Perapihan Excel/Sheets">Entri Data &amp; Perapihan Excel/Sheets</option>
+                      <option value="Format Dokumen Word & Olah Data">Format Dokumen Word &amp; Olah Data</option>
+                      <option value="Peluang Magang / Rekrutmen / Kerja Sama">Peluang Magang / Rekrutmen / Kerja Sama</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Pesan Singkat</label>
+                    <textarea
+                      id="sender-message"
+                      rows="3"
+                      required
+                      placeholder="Ceritakan singkat kebutuhan atau jadwal Anda..."
+                      class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:bg-white transition-all resize-none"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm hover:shadow-card transition-all active:scale-[0.98]"
+                  >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Kirim via WhatsApp</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 border-t border-white/10 text-navy-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <p>&copy; 2026 Dendi Redo. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#beranda" class="hover:text-white transition-colors">Kembali ke atas</a>
+          <a href="https://wa.me/6285183217510" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
+          <a href="mailto:dendiredo23@gmail.com" class="hover:text-white transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Tombol Scroll to Top (muncul saat scroll ke bawah) -->
+    <button
+      id="scroll-top-btn"
+      type="button"
+      aria-label="Kembali ke bagian atas"
+      class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-navy-900 text-white shadow-elevated flex items-center justify-center opacity-0 pointer-events-none translate-y-3 hover:bg-navy-800 transition-all duration-300"
+    >
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Toast Notification (Pengganti alert() yang ramah UI) -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-medium shadow-elevated border border-white/10 flex items-center gap-2 opacity-0 pointer-events-none translate-y-4 transition-all duration-300"
+    >
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">Berhasil!</span>
+    </div>
+
+    <!-- Modal Pratinjau CV (PDF / Print ATS-Friendly) -->
+    <div
+      id="cv-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
+    >
+      <div class="bg-white rounded-2xl shadow-elevated w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+        <!-- Header Modal -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <h3 id="cv-modal-title" class="text-base font-bold text-navy-950">Pratinjau CV Format ATS (Siap PDF)</h3>
+            <p class="text-xs text-slate-500">Klik "Cetak / Simpan PDF" lalu pilih tujuan "Save as PDF".</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeCvModal()"
+            aria-label="Tutup pratinjau CV"
+            class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 transition-colors"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Preview Isi CV -->
+        <div class="overflow-y-auto p-6 sm:p-8 space-y-5 text-slate-800 text-sm bg-white">
+          <div class="border-b-2 border-navy-900 pb-3 text-center">
+            <h4 class="text-2xl font-extrabold tracking-wide text-navy-950">DENDI REDO</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Serang, Banten &nbsp;|&nbsp; 085183217510 &nbsp;|&nbsp; dendiredo23@gmail.com</p>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Ringkasan</h5>
+            <p class="leading-relaxed text-slate-700">
+              Mahasiswa aktif Teknologi Pangan Universitas Sultan Ageng Tirtayasa (UNTIRTA) yang berfokus pada administrasi digital, otomasi Google Workspace, dan pengolahan data. Berpengalaman membangun sistem registrasi dan absensi berbasis QR Code untuk acara kampus serta terbiasa mengelola koordinasi proyek, dokumentasi, dan perapihan data secara terstruktur.
+            </p>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Pendidikan</h5>
+            <p class="font-bold text-slate-900">Universitas Sultan Ageng Tirtayasa (UNTIRTA) — Serang, Banten</p>
+            <p class="text-slate-700">S1 Teknologi Pangan, Fakultas Pertanian &nbsp;|&nbsp; 2025 – Sekarang</p>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Pengalaman Organisasi &amp; Proyek</h5>
+            <div class="space-y-3">
+              <div>
+                <p class="font-bold text-slate-900">Koordinator Acara — Hari Pangan Sedunia / FOOTECORPTION 5.0 <span class="font-normal text-slate-600">| 2026</span></p>
+                <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-700">
+                  <li>Mengoordinasikan alur dan pelaksanaan rangkaian acara serta bazar di lingkungan kampus.</li>
+                  <li>Merancang dan mengimplementasikan sistem absensi dan registrasi QR Code otomatis berbasis Google Apps Script, Google Sheets, dan Netlify untuk rekap data peserta secara real-time.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900">Anggota Humas (Public Relations) — Dies Natalis HIMAGIPAN <span class="font-normal text-slate-600">| 2026</span></p>
+                <ul class="list-disc pl-5 mt-1 text-slate-700">
+                  <li>Mengelola komunikasi, informasi acara, dan koordinasi publikasi dengan pihak eksternal maupun internal.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900">Koordinator Logistik — HIMAGIPAN Sapa Panti <span class="font-normal text-slate-600">| 2026</span></p>
+                <ul class="list-disc pl-5 mt-1 text-slate-700">
+                  <li>Mengatur perencanaan, pendataan kebutuhan, serta distribusi logistik untuk kegiatan sosial.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900">Anggota Aktif — HIMAGIPAN UNTIRTA <span class="font-normal text-slate-600">| 2026</span></p>
+                <ul class="list-disc pl-5 mt-1 text-slate-700">
+                  <li>Terlibat aktif dalam kegiatan kemahasiswaan, manajemen proyek, dan kerja tim lintas divisi.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h5 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Keahlian</h5>
+            <ul class="space-y-1 text-slate-700">
+              <li><span class="font-semibold text-slate-900">Otomasi &amp; Web:</span> Google Apps Script, Google Forms, Google Sheets, Netlify (web statis)</li>
+              <li><span class="font-semibold text-slate-900">Administrasi &amp; Data:</span> Microsoft Excel, Microsoft Word, RStudio (analisis data dasar), Data Entry</li>
+              <li><span class="font-semibold text-slate-900">Soft Skills:</span> Manajemen waktu, koordinasi proyek, komunikasi responsif, teliti</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="px-5 py-4 border-t border-slate-200 bg-slate-50 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="closeCvModal()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition-colors"
+          >
+            Tutup
+          </button>
+          <button
+            type="button"
+            onclick="printCvPdf()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DOKUMEN CETAK CV ATS (Hanya muncul saat Print / Save as PDF)          -->
+  <!-- ===================================================================== -->
+  <section class="print-only hidden font-sans text-slate-900 leading-snug">
+    <header class="border-b-2 border-navy-900 pb-3 mb-4 text-center">
+      <h1 class="text-2xl font-bold tracking-wide text-navy-950">DENDI REDO</h1>
+      <p class="text-sm text-slate-700 mt-1">Serang, Banten &nbsp;|&nbsp; 085183217510 &nbsp;|&nbsp; dendiredo23@gmail.com</p>
+    </header>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-400 pb-0.5 mb-2">Ringkasan</h2>
+      <p class="text-[10.5pt] text-slate-800 leading-relaxed">
+        Mahasiswa aktif Teknologi Pangan Universitas Sultan Ageng Tirtayasa (UNTIRTA) yang berfokus pada administrasi digital, otomasi Google Workspace, dan pengolahan data. Berpengalaman membangun sistem registrasi dan absensi berbasis QR Code untuk acara kampus serta terbiasa mengelola koordinasi proyek, dokumentasi, dan perapihan data secara terstruktur.
+      </p>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-400 pb-0.5 mb-2">Pendidikan</h2>
+      <p class="font-bold text-[10.5pt]">Universitas Sultan Ageng Tirtayasa (UNTIRTA) — Serang, Banten</p>
+      <p class="text-[10.5pt] text-slate-800">S1 Teknologi Pangan, Fakultas Pertanian &nbsp;|&nbsp; 2025 – Sekarang</p>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-400 pb-0.5 mb-2">Pengalaman Organisasi &amp; Proyek</h2>
+
+      <div class="mb-3">
+        <p class="font-bold text-[10.5pt]">Koordinator Acara — Hari Pangan Sedunia / FOOTECORPTION 5.0 <span class="font-normal">| 2026</span></p>
+        <ul class="list-disc pl-5 mt-1 space-y-0.5 text-[10pt] text-slate-800">
+          <li>Mengoordinasikan alur dan pelaksanaan rangkaian acara serta bazar di lingkungan kampus.</li>
+          <li>Merancang dan mengimplementasikan sistem absensi dan registrasi QR Code otomatis berbasis Google Apps Script, Google Sheets, dan Netlify untuk rekap data peserta secara real-time.</li>
+        </ul>
+      </div>
+
+      <div class="mb-3">
+        <p class="font-bold text-[10.5pt]">Anggota Humas (Public Relations) — Dies Natalis HIMAGIPAN <span class="font-normal">| 2026</span></p>
+        <ul class="list-disc pl-5 mt-1 text-[10pt] text-slate-800">
+          <li>Mengelola komunikasi, informasi acara, dan koordinasi publikasi dengan pihak eksternal maupun internal.</li>
+        </ul>
+      </div>
+
+      <div class="mb-3">
+        <p class="font-bold text-[10.5pt]">Koordinator Logistik — HIMAGIPAN Sapa Panti <span class="font-normal">| 2026</span></p>
+        <ul class="list-disc pl-5 mt-1 text-[10pt] text-slate-800">
+          <li>Mengatur perencanaan, pendataan kebutuhan, serta distribusi logistik untuk kegiatan sosial.</li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-bold text-[10.5pt]">Anggota Aktif — HIMAGIPAN UNTIRTA <span class="font-normal">| 2026</span></p>
+        <ul class="list-disc pl-5 mt-1 text-[10pt] text-slate-800">
+          <li>Terlibat aktif dalam kegiatan kemahasiswaan, manajemen proyek, dan kerja tim lintas divisi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-400 pb-0.5 mb-2">Keahlian</h2>
+      <ul class="space-y-1 text-[10pt] text-slate-800">
+        <li><strong>Otomasi &amp; Web:</strong> Google Apps Script, Google Forms, Google Sheets, Netlify (web statis)</li>
+        <li><strong>Administrasi &amp; Data:</strong> Microsoft Excel, Microsoft Word, RStudio (analisis data dasar), Data Entry</li>
+        <li><strong>Soft Skills:</strong> Manajemen waktu, koordinasi proyek, komunikasi responsif, teliti</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT MURNI (Interaktivitas, Scroll Animations, Modal & Copy)    -->
+  <!-- ===================================================================== -->
+  <script>
+    // Inisialisasi ikon Lucide dengan penanganan error aman
+    function initIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        console.warn('Gagal memuat ikon Lucide:', err);
+      }
+    }
+
+    // Utilitas Toast Notifikasi (menggantikan alert bawaan browser)
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 2800);
+    }
+
+    // Salin teks ke clipboard menggunakan execCommand agar kompatibel di semua konteks/iframe
+    function copyText(text, successMessage) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.top = '-9999px';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast(successMessage || 'Teks berhasil disalin!');
+        } else {
+          showToast('Silakan salin manual: ' + text);
+        }
+      } catch (err) {
+        console.error('Gagal menyalin teks:', err);
+        showToast('Silakan salin manual: ' + text);
+      }
+    }
+
+    // Kontrol Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function closeMobileMenu() {
+      if (!mobileMenu) return;
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      menuIconOpen?.classList.remove('hidden');
+      menuIconClose?.classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      if (!mobileMenu) return;
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+        menuIconOpen?.classList.add('hidden');
+        menuIconClose?.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    }
+
+    // Kontrol Modal Pratinjau CV & Cetak PDF
+    const cvModal = document.getElementById('cv-modal');
+
+    function openCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.remove('hidden');
+      cvModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      initIcons();
+    }
+
+    function closeCvModal() {
+      if (!cvModal) return;
+      cvModal.classList.add('hidden');
+      cvModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function printCvPdf() {
+      closeCvModal();
+      // Jeda singkat agar modal tertutup sempurna sebelum dialog cetak browser muncul
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          console.error('Gagal membuka dialog cetak:', err);
+          showToast('Gunakan Ctrl+P / Cmd+P untuk menyimpan halaman sebagai PDF.');
+        }
+      }, 150);
+    }
+
+    // Event DOM Utama saat halaman selesai dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      initIcons();
+
+      // Pasang event menu mobile
+      mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // Tutup modal jika mengklik backdrop luar atau menekan tombol Escape
+      cvModal?.addEventListener('click', (e) => {
+        if (e.target === cvModal) closeCvModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cvModal && !cvModal.classList.contains('hidden')) {
+          closeCvModal();
+        }
+      });
+
+      // Efek bayangan navbar & tombol scroll-to-top saat halaman di-scroll
+      const navbar = document.getElementById('navbar');
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        if (navbar) {
+          navbar.classList.toggle('shadow-sm', scrollY > 12);
+        }
+
+        if (scrollTopBtn) {
+          const showBtn = scrollY > 420;
+          scrollTopBtn.classList.toggle('opacity-0', !showBtn);
+          scrollTopBtn.classList.toggle('pointer-events-none', !showBtn);
+          scrollTopBtn.classList.toggle('translate-y-3', !showBtn);
+          scrollTopBtn.classList.toggle('opacity-100', showBtn);
+          scrollTopBtn.classList.toggle('translate-y-0', showBtn);
+        }
+      }, { passive: true });
+
+      scrollTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Animasi fade-in lembut menggunakan IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Highlight link navigasi aktif sesuai posisi scroll section
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                const isActive = link.getAttribute('href') === `#${id}`;
+                link.classList.toggle('active', isActive);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+
+        sections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      // Simulasi interaktif Absensi QR Code di Hero Card
+      const simulateQrBtn = document.getElementById('simulate-qr-btn');
+      const qrCountEl = document.getElementById('qr-count');
+      const qrLogBody = document.getElementById('qr-log-body');
+      let currentParticipants = 124;
+
+      simulateQrBtn?.addEventListener('click', () => {
+        currentParticipants += 1;
+        if (qrCountEl) {
+          qrCountEl.textContent = String(currentParticipants);
+        }
+
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        if (qrLogBody) {
+          const newRow = document.createElement('div');
+          newRow.className = 'px-3 py-2 flex items-center justify-between gap-2 row-flash';
+          newRow.innerHTML = `
+            <span class="font-semibold text-emerald-800 truncate">Peserta #${currentParticipants} — Check-in (${timeStr})</span>
+            <span class="text-[11px] font-semibold text-emerald-600 tabular-nums shrink-0">Hadir</span>
+          `;
+          qrLogBody.prepend(newRow);
+
+          // Batasi tampilan agar tetap rapi (maksimal 2 baris terbaru)
+          while (qrLogBody.children.length > 2) {
+            qrLogBody.removeChild(qrLogBody.lastElementChild);
+          }
+        }
+
+        showToast(`Simulasi berhasil: Peserta #${currentParticipants} tersinkron!`);
+      });
+
+      // Filter interaktif daftar Pengalaman
+      const filterButtons = document.querySelectorAll('.exp-filter');
+      const expItems = document.querySelectorAll('.exp-item');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+
+          // Perbarui gaya tombol aktif
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-navy-900', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+
+          // Tampilkan / sembunyikan kartu pengalaman sesuai kategori
+          expItems.forEach((item) => {
+            const category = item.getAttribute('data-category');
+            const shouldShow = selected === 'all' || category === selected;
+            item.classList.toggle('hidden', !shouldShow);
+            if (shouldShow) {
+              item.classList.add('is-visible');
+            }
+          });
+        });
+      });
+
+      // Form pesan cepat -> arahkan otomatis ke WhatsApp dengan teks terstruktur
+      const waForm = document.getElementById('wa-form');
+      waForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const nameInput = document.getElementById('sender-name');
+          const topicSelect = document.getElementById('sender-topic');
+          const messageInput = document.getElementById('sender-message');
+
+          const name = (nameInput?.value || '').trim();
+          const topic = (topicSelect?.value || '').trim();
+          const message = (messageInput?.value || '').trim();
+
+          if (!name || !message) {
+            showToast('Mohon lengkapi nama dan pesan Anda.');
+            return;
+          }
+
+          const compiledText = `Halo Dendi Redo,\n\nNama: ${name}\nKebutuhan: ${topic}\n\nPesan:\n${message}`;
+          const waUrl = `https://wa.me/6285183217510?text=${encodeURIComponent(compiledText)}`;
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          showToast('Membuka WhatsApp dengan pesan Anda...');
+        } catch (err) {
+          console.error('Gagal mengirim pesan WA:', err);
+          showToast('Terjadi kendala. Silakan klik tombol WhatsApp langsung.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
